@@ -364,7 +364,7 @@ def add_derived_parameters(self, param_in : dict) -> dict:
         params['Delta_Neff_init'] = jnp.array(params.get('Delta_Neff_init', 0.))
         cpu_dev = jax.devices('cpu')[0]
         (
-            t_vec_ref, a_vec_ref, rho_g_vec, rho_nu_vec, rho_NP_vec, P_NP_vec, Neff_vec
+            t_vec_ref, a_vec_ref, rho_g_vec, rho_nu_vec, rho_NP_vec, P_NP_vec, Neff_vec, *_
         ) = eqx.filter_jit(self.thermo_model_DNeff)(jax.device_put(params['Delta_Neff_init'], cpu_dev))
 
         # convert user input omega_b to eta_fac LINX expects
